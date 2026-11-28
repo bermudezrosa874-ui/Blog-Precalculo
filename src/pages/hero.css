@@ -1,0 +1,204 @@
+/*
+ * Portada de Inicio. Composición proporcional a la imagen de referencia aprobada
+ * (retícula de 1107 × 700). Todo está construido con HTML/SVG/KaTeX reales; solo las
+ * fotografías decorativas (edificio, libro, compás, follaje) son recortes de la referencia.
+ */
+/* La portada se ajusta SIEMPRE a la ventana: nunca hay que desplazarse para verla completa. */
+.hero-stage {
+  --avail-h: calc(100vh - 58px);
+  container-type: inline-size;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: var(--avail-h);
+  background:
+    radial-gradient(60% 55% at 88% 0%, rgba(244, 226, 170, 0.55), transparent 70%),
+    linear-gradient(180deg, #fffdf8 0%, #fbf5e6 60%, #f7edd2 100%);
+}
+@media (min-width: 1024px) {
+  .hero-stage {
+    --avail-h: calc(100vh - 58px - 2.8rem - 4px);
+  }
+}
+.hero {
+  container-type: inline-size;
+  container-name: hero;
+  position: relative;
+  overflow: hidden;
+  --hw: min(100cqw, calc(var(--avail-h) * 1107 / 700));
+  --fade: clamp(0px, calc((100cqw - var(--hw)) / 2), calc(var(--hw) * 0.05));
+  width: var(--hw);
+  aspect-ratio: 1107 / 700;
+  /* Si la ventana es más ancha que la composición, los bordes se funden con el fondo. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+  background:
+    radial-gradient(60% 55% at 88% 6%, rgba(244, 226, 170, 0.55), transparent 70%),
+    radial-gradient(55% 60% at 12% 55%, rgba(236, 224, 192, 0.45), transparent 70%),
+    radial-gradient(70% 50% at 50% 100%, rgba(240, 222, 168, 0.35), transparent 70%),
+    linear-gradient(180deg, #fffdf8 0%, #fbf5e6 55%, #f7edd2 100%);
+  color: var(--color-navy);
+}
+.hero .abs {
+  position: absolute;
+}
+.hero img.photo {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-title {
+  left: 16%;
+  top: 17%;
+  width: 56.5%;
+  text-align: center;
+}
+.hero-title h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1;
+}
+.hero-title .l1 {
+  display: block;
+  font-weight: 800;
+  font-size: 5.7cqw;
+  letter-spacing: 0;
+}
+.hero-title .l2 {
+  display: block;
+  font-weight: 900;
+  font-size: 8.3cqw;
+  margin-top: 0.1cqw;
+  letter-spacing: -0.012em;
+}
+.hero-ornament {
+  left: 30.4%;
+  top: 41.2%;
+  width: 40.2%;
+  display: flex;
+  align-items: center;
+  gap: 1.4cqw;
+  color: var(--color-gold);
+}
+.hero-ornament .line {
+  flex: 1;
+  height: 1.5px;
+  background: var(--color-gold);
+}
+.hero-ornament svg {
+  width: 3.7cqw;
+  height: auto;
+}
+.hero-slogan {
+  left: 22.5%;
+  top: 46.2%;
+  width: 52%;
+  text-align: center;
+  margin: 0;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: 2.55cqw;
+  line-height: 1.22;
+  color: #1c2c47;
+}
+.hero-formula {
+  left: 40.2%;
+  top: 59.2%;
+  width: 19.8%;
+  height: 9.5%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 1.2cqw;
+  background: rgba(255, 253, 246, 0.8);
+  font-size: 2.35cqw;
+  color: var(--color-navy);
+}
+.hero-ratios {
+  left: 53%;
+  top: 2.4%;
+  width: 43%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.9cqw;
+  color: var(--color-navy);
+}
+.hero .katex {
+  font-size: 1em;
+}
+
+/* Posiciones (en % de la retícula 1107 × 700 de la referencia) */
+.h-graph { left: 2%; top: 3.1%; width: 27.1%; height: auto; }
+.h-circle { left: 74.25%; top: 10.6%; width: 14.9%; height: auto; }
+.h-triangle { left: 12.8%; top: 45.3%; width: 27.1%; height: auto; }
+.h-arc1 { left: 52.5%; top: 6%; width: 11%; height: auto; }
+.h-arc2 { left: 0; top: 66%; width: 11%; height: auto; opacity: 0.5; }
+.h-building { left: 73.35%; top: 34.3%; width: 26.4%; height: auto; }
+.h-books { left: 0; top: 66.3%; width: 72%; height: auto; }
+.h-leaves { left: 94.85%; top: 0.3%; width: 5.06%; height: auto; }
+.h-tree { left: 0.2%; top: 20.3%; width: 6.5%; height: auto; }
+
+@media (max-width: 700px) {
+  .hero-stage {
+    min-height: 0;
+  }
+  .hero {
+    width: 100%;
+    -webkit-mask-image: none;
+    mask-image: none;
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 2.2rem;
+    min-height: 0;
+  }
+  .hero .abs {
+    position: static;
+  }
+  .hero .hide-sm {
+    display: none !important;
+  }
+  .hero-title {
+    width: 94%;
+  }
+  .hero-title .l1 {
+    font-size: 9.2cqw;
+  }
+  .hero-title .l2 {
+    font-size: 12.6cqw;
+  }
+  .hero-ornament {
+    width: 74%;
+    margin-top: 1.2rem;
+  }
+  .hero-ornament svg {
+    width: 1.6rem;
+  }
+  .hero-slogan {
+    width: 88%;
+    margin-top: 0.8rem;
+    font-size: 1.25rem;
+  }
+  .hero-formula {
+    width: 11rem;
+    height: 3.4rem;
+    margin-top: 1.2rem;
+    font-size: 1.3rem;
+    border-radius: 0.7rem;
+  }
+  .hero .triangle-wrap {
+    width: 62%;
+    margin-top: 1.2rem;
+  }
+  .hero img.photo.books {
+    position: relative;
+    width: 100%;
+    margin-top: 0.4rem;
+  }
+}

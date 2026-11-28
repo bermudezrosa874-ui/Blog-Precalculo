@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+@import 'katex/dist/katex.min.css';
+@import '@fontsource/playfair-display/400.css';
+@import '@fontsource/playfair-display/400-italic.css';
+@import '@fontsource/playfair-display/600.css';
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/playfair-display/700-italic.css';
+@import '@fontsource/playfair-display/800.css';
+@import '@fontsource/playfair-display/900.css';
+@import '@fontsource/eb-garamond/400.css';
+@import '@fontsource/eb-garamond/400-italic.css';
+@import '@fontsource/eb-garamond/500.css';
+@import '@fontsource/eb-garamond/600.css';
+
+@theme {
+  --color-navy: #14243d;
+  --color-navy-deep: #0e1b2e;
+  --color-ivory: #f6f4ef;
+  --color-gold: #c6a66a;
+  --color-gold-soft: #e5c98b;
+  --color-slate-blue: #536177;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'EB Garamond', Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+html,
+body,
+#root {
+  min-height: 100%;
+}
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #243248;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Marco de la ventana (como en la referencia) ---------- */
+.page-bg {
+  background:
+    radial-gradient(60% 40% at 100% 0%, rgba(235, 214, 160, 0.5), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgba(235, 214, 160, 0.4), transparent 70%),
+    linear-gradient(180deg, #fffdf8, #f8f0dc);
+}
+@media (min-width: 1024px) {
+  .page-bg {
+    padding: 1.4rem;
+  }
+  .page-frame {
+    border: 2px solid var(--color-gold);
+    border-radius: 1.25rem;
+    overflow: clip;
+    box-shadow:
+      0 0 0 4px rgba(255, 253, 246, 0.9),
+      0 0 0 5px rgba(198, 166, 106, 0.55),
+      0 18px 46px rgba(20, 36, 61, 0.28);
+    /* La columna del menú se mantiene azul aunque el contenido sea más largo que la pantalla. */
+    background: linear-gradient(90deg, var(--color-navy) 300px, #fff 300px);
+  }
+}
+
+/* ---------- Barra lateral ---------- */
+.side-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(198, 166, 106, 0.45) transparent;
+}
+.nav-divider {
+  position: relative;
+}
+.nav-divider::after {
+  content: '';
+  position: absolute;
+  left: 3.35rem;
+  right: 0.6rem;
+  bottom: 0;
+  height: 1px;
+  background: rgba(198, 166, 106, 0.4);
+}
+
+/* ---------- Tarjetas ---------- */
+.card-gold {
+  background: #fff;
+  border: 1px solid rgba(198, 166, 106, 0.55);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(198, 166, 106, 0.12), 0 8px 24px -16px rgba(20, 36, 61, 0.25);
+}
+.section-title {
+  font-family: var(--font-display);
+  color: var(--color-navy);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.gold-rule {
+  display: block;
+  width: 3.5rem;
+  height: 2px;
+  background: var(--color-gold);
+  border-radius: 2px;
+}
