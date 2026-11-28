@@ -24,7 +24,7 @@ npm test           # pruebas automáticas
 | Recursos educativos | Videoteca, Infografía interactiva y Material complementario (guía de fórmulas con PDF real y diagramas interactivos). |
 | Ejercicios y problemas | Tres categorías con ejemplos resueltos y «Inténtalo tú» (dos oportunidades ocultas). |
 | Evaluación | 10 actividades aleatorias, explicación inmediata, resultados y frases motivadoras. |
-| Autores | Cinco tarjetas (2 + 2 + 1), editables. |
+| Inicio → Conoce a nuestro equipo | Cuatro tarjetas (2 × 2) con presentación desplegable, editables. |
 | Referencias bibliográficas | Lista APA 7 generada solo con las fuentes que alguna lección cita. |
 
 ## Cómo personalizarlo
@@ -32,7 +32,7 @@ npm test           # pruebas automáticas
 Todo lo que cambia con el tiempo está en `src/config/siteConfig.ts`:
 
 - **Título del sitio:** `title` y `titleLines`.
-- **Autores:** el arreglo `authors` (nombre, presentación `bio`, frase `quote` y `photo`). Mientras `bio`/`quote` sean `null` se muestra «pendiente de incorporar». Para una foto, importa la imagen desde `src/assets` y asígnala a `photo`.
+- **Equipo (en Inicio):** el arreglo `authors` (nombre, presentación `bio`, frase `quote` y `photo`). Para una foto, importa la imagen desde `src/assets` y asígnala a `photo`.
 - **Video:** `video.src` (archivo MP4 o URL) y `video.poster`. Sin `src`, el botón «Reproducir video» queda deshabilitado y se explica por qué. Los textos están en `videoInfo`.
 - **Infografía (página web en Vercel):** `infographicUrl`. Sin URL se muestra «pendiente de enlace». Con URL se incrusta con `iframe` y se ofrece «Abrir infografía en pantalla completa». Si el sitio de la infografía prohíbe ser incrustado (`X-Frame-Options` / `frame-ancestors`), el `iframe` quedará en blanco: verifícalo con la URL real.
 
@@ -64,6 +64,6 @@ La página «Referencias bibliográficas» se genera sola a partir de esas citas
 
 - URL de la infografía publicada en Vercel.
 - Video educativo.
-- Datos reales de los cinco autores (y fotografías, si las desean).
+- Fotografías de los integrantes (opcional).
 - Nombre definitivo del blog.
 - Lecturas académicas de apoyo (en «Material complementario»): se incorporarán solo cuando se verifiquen.

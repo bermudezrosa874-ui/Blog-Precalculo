@@ -105,7 +105,7 @@ export const exerciseCategories = [
 export const HOME_PATH = '/inicio'
 export const FIRST_LESSON_PATH = `/contenido-teorico/unidad-1/${slugify(theoryUnits[0].lessons[0])}`
 
-/** Las SIETE entradas principales, en el orden aprobado. */
+/** Las SEIS entradas principales, en el orden aprobado. */
 export const navTree: NavNode[] = [
   { id: 'inicio', label: 'Inicio', path: HOME_PATH, icon: 'home' },
   {
@@ -143,7 +143,6 @@ export const navTree: NavNode[] = [
     })),
   },
   { id: 'evaluacion', label: 'Evaluación', path: '/evaluacion', icon: 'check' },
-  { id: 'autores', label: 'Autores', path: '/autores', icon: 'users' },
   { id: 'referencias', label: 'Referencias bibliográficas', path: '/referencias', icon: 'bookmark' },
 ]
 

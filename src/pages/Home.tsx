@@ -4,38 +4,30 @@ import { siteConfig } from '../config/siteConfig'
 import { FIRST_LESSON_PATH } from '../content/navTree'
 import { useNavUI } from '../layout/NavUI'
 import { IdentityHeader } from '../layout/IdentityHeader'
+import { Team } from './Team'
 
 const T = siteConfig.title
 
-const welcome = [
-  'Detrás de cada ángulo existe una relación por comprender, una pregunta por responder y una nueva oportunidad para aprender.',
-  'Te damos la bienvenida a un espacio creado para descubrir la trigonometría desde una perspectiva diferente, donde cada concepto nos invita a explorar, reflexionar y comprender las matemáticas más allá de sus fórmulas.',
-  'A lo largo de este recorrido, descubriremos juntos la ley del seno y la ley del coseno mediante explicaciones claras, representaciones visuales, ejemplos prácticos y desafíos interactivos que nos permitirán desarrollar el razonamiento matemático y encontrar soluciones a situaciones de nuestro entorno.',
-  'Porque aprender matemáticas no consiste únicamente en resolver operaciones, sino también en cuestionar, interpretar y descubrir todo aquello que somos capaces de comprender.',
-]
+const welcome =
+  'Detrás de cada ángulo existe una relación por descubrir. Te damos la bienvenida a un espacio donde aprenderemos la ley del seno y la ley del coseno mediante explicaciones claras, ejemplos prácticos y actividades interactivas. Porque comprender las matemáticas significa aprender a interpretar y transformar nuestro entorno.'
 
-const about = [
-  `${T} es un blog educativo e interactivo dedicado al estudio y la comprensión de la ley del seno y la ley del coseno, dos herramientas fundamentales para establecer relaciones entre los lados y los ángulos de un triángulo.`,
-  'Nuestro propósito es facilitar el aprendizaje de estos conceptos mediante contenidos teóricos organizados, demostraciones visuales, ejemplos desarrollados paso a paso y problemas relacionados con situaciones reales.',
-  'Además, ofrecemos espacios de práctica y evaluación interactiva que permiten a los estudiantes comprobar sus conocimientos, identificar dificultades y comprender los procedimientos necesarios para resolver cada ejercicio.',
-  'Este proyecto busca fortalecer el pensamiento lógico, el razonamiento matemático y la autonomía en el aprendizaje, promoviendo una experiencia en la que la curiosidad y la participación sean parte esencial de la construcción del conocimiento.',
-]
+const about = `${T} es un espacio educativo dedicado al aprendizaje de la ley del seno y la ley del coseno. Integra teoría, representaciones geométricas, problemas resueltos, recursos digitales y evaluaciones para fortalecer el razonamiento matemático y su aplicación en situaciones reales.`
 
 const generalObjective =
-  'Fortalecer la comprensión, el razonamiento matemático y la capacidad de resolver problemas mediante el estudio de la ley del seno y la ley del coseno, integrando recursos educativos digitales, representaciones geométricas y actividades interactivas que favorezcan un aprendizaje significativo, autónomo y relacionado con situaciones del mundo real.'
+  'Fortalecer la comprensión y aplicación de la ley del seno y la ley del coseno mediante recursos digitales y actividades interactivas que favorezcan el razonamiento matemático y la resolución de problemas.'
 
 const specific = [
   {
-    title: 'Comprender e interpretar los fundamentos trigonométricos.',
-    text: 'Facilitar la comprensión de los principios, las propiedades y las aplicaciones de la ley del seno y la ley del coseno mediante explicaciones conceptuales, demostraciones matemáticas y representaciones visuales que permitan reconocer las relaciones existentes entre los lados y los ángulos de un triángulo.',
+    title: 'Comprender:',
+    text: 'identificar e interpretar los fundamentos, fórmulas y aplicaciones de ambas leyes trigonométricas.',
   },
   {
-    title: 'Desarrollar habilidades para analizar y resolver situaciones problemáticas.',
-    text: 'Promover la aplicación del conocimiento trigonométrico en la interpretación y resolución de problemas matemáticos y situaciones contextualizadas, fortaleciendo la capacidad de identificar datos, seleccionar procedimientos adecuados, justificar resultados y relacionar la teoría con situaciones de la vida cotidiana.',
+    title: 'Aplicar:',
+    text: 'resolver problemas matemáticos y situaciones reales mediante procedimientos adecuados y justificados.',
   },
   {
-    title: 'Fomentar el aprendizaje autónomo, crítico e interactivo.',
-    text: 'Estimular la participación activa y la construcción del conocimiento mediante ejercicios prácticos, recursos multimedia y evaluaciones con retroalimentación explicativa, que permitan reconocer fortalezas, superar dificultades y desarrollar mayor seguridad en el razonamiento y la resolución de problemas matemáticos.',
+    title: 'Fortalecer:',
+    text: 'promover el aprendizaje autónomo a través de recursos interactivos, ejercicios y evaluaciones con retroalimentación.',
   },
 ]
 
@@ -70,23 +62,16 @@ export function Home() {
       <IdentityHeader />
 
       <div className="mx-auto max-w-[56rem] space-y-14 px-5 py-14 sm:px-8 sm:py-16">
+        <Team />
+
         <section aria-labelledby="bienvenida">
           <Heading id="bienvenida">¡Bienvenidos a {T}!</Heading>
-          <div className="space-y-4 text-[1.18rem] leading-[1.7]">
-            <p className="font-display text-[1.3rem] italic leading-snug text-navy">{welcome[0]}</p>
-            {welcome.slice(1).map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+          <p className="m-0 text-[1.18rem] leading-[1.7]">{welcome}</p>
         </section>
 
         <section aria-labelledby="acerca" className="card-gold p-6 sm:p-9">
           <Heading id="acerca">Acerca de nuestro blog</Heading>
-          <div className="space-y-4 text-[1.15rem] leading-[1.7]">
-            {about.map((p) => (
-              <p key={p}>{p}</p>
-            ))}
-          </div>
+          <p className="m-0 text-[1.15rem] leading-[1.7]">{about}</p>
         </section>
 
         <section aria-labelledby="objetivo-general">
@@ -105,13 +90,10 @@ export function Home() {
                 >
                   {i + 1}
                 </span>
-                <div>
-                  <h3 className="m-0 font-display text-[1.2rem] font-semibold leading-snug text-navy">
-                    <span className="sr-only">Objetivo específico {i + 1}. </span>
-                    {o.title}
-                  </h3>
-                  <p className="mt-2 text-[1.12rem] leading-[1.65]">{o.text}</p>
-                </div>
+                <p className="m-0 text-[1.15rem] leading-[1.65]">
+                  <span className="sr-only">Objetivo específico {i + 1}. </span>
+                  <strong className="font-display font-semibold text-navy">{o.title}</strong> {o.text}
+                </p>
               </li>
             ))}
           </ol>
