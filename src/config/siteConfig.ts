@@ -25,7 +25,7 @@ export const siteConfig = {
   /** Recursos externos todavía no aportados: null = «pendiente», sin inventar nada. */
   video: { src: null as string | null, poster: null as string | null },
   /** URL exacta de la infografía web publicada en Vercel (pendiente de confirmar). */
-  infographicUrl: null as string | null,
+  infographicUrl: 'https://precalculo-psi.vercel.app/' as string | null,
 
   /** Texto de la videoteca (se muestra cuando exista `video.src`). */
   videoInfo: { title: 'Video educativo', description: '' },
