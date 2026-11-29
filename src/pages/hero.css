@@ -145,7 +145,7 @@
 
 @media (max-width: 700px) {
   .hero-stage {
-    min-height: 0;
+    align-items: stretch;
   }
   .hero {
     width: 100%;
@@ -156,7 +156,9 @@
     flex-direction: column;
     align-items: center;
     padding-top: 2.2rem;
-    min-height: 0;
+    /* Llena el alto visible (sin franja vacía bajo los libros): el sobrante se reparte entre los elementos. */
+    min-height: var(--avail-h);
+    justify-content: space-between;
   }
   .hero .abs {
     position: static;
@@ -198,6 +200,7 @@
   }
   .hero img.photo.books {
     position: relative;
+    top: 0;
     width: 100%;
     margin-top: 0.4rem;
   }
