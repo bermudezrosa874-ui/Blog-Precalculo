@@ -99,7 +99,7 @@ function TopLevel({ node }: { node: NavNode }) {
         onClick={() => setDrawerOpen(false)}
         className={({ isActive }) =>
           `flex items-center gap-4 rounded-xl px-3.5 py-3 text-[1.08rem] transition-colors ${
-            isActive || (node.id === 'inicio' && pathname === '/')
+            isActive
               ? 'bg-ivory font-medium text-navy shadow-sm'
               : 'text-ivory hover:bg-white/5'
           }`

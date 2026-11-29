@@ -107,7 +107,7 @@ export const FIRST_LESSON_PATH = `/contenido-teorico/unidad-1/${slugify(theoryUn
 
 /** Las SEIS entradas principales, en el orden aprobado. */
 export const navTree: NavNode[] = [
-  { id: 'inicio', label: 'Inicio', path: HOME_PATH, icon: 'home' },
+  { id: 'inicio', label: 'Conoce a nuestro equipo', path: HOME_PATH, icon: 'home' },
   {
     id: 'teoria',
     label: 'Contenido teórico',
