@@ -143,7 +143,6 @@ export const navTree: NavNode[] = [
     })),
   },
   { id: 'evaluacion', label: 'Evaluación', path: '/evaluacion', icon: 'check' },
-  { id: 'referencias', label: 'Referencias bibliográficas', path: '/referencias', icon: 'bookmark' },
 ]
 
 /** Cadena de ancestros (incluye el nodo) para una ruta, o [] si no existe. */

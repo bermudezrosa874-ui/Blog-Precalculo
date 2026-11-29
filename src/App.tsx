@@ -1,7 +1,6 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Shell } from './layout/Shell'
 import { Portada } from './pages/Portada'
-import { References } from './pages/References'
 import { Videoteca } from './pages/Videoteca'
 import { Infografia } from './pages/Infografia'
 import { Material } from './pages/Material'
@@ -24,7 +23,6 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Portada /> },
       { path: HOME_PATH, element: <Home /> },
-      { path: '/referencias', element: <References /> },
       { path: '/recursos-educativos/videoteca-educativa', element: <Videoteca /> },
       { path: '/recursos-educativos/infografia-interactiva', element: <Infografia /> },
       { path: '/recursos-educativos/material-complementario', element: <Material /> },
