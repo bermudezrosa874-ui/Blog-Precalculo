@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Page } from '../layout/Page'
+import videoPropioThumbnail from '../assets/video-propio-thumbnail.png'
 
 const videos = [
   {
@@ -10,7 +11,7 @@ const videos = [
   {
     title: 'Video propio',
     url: 'https://1drv.ms/v/c/fd53c6ee3b179ce6/IQB6zGnQi9n4QbDCP8i5koLzAeY8vVVf5IihA6qi0vlab3o?e=FehMuS',
-    thumbnail: null,
+    thumbnail: videoPropioThumbnail,
   },
 ]
 
